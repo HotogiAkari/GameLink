@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>GameLink 联机工具</title>
+<style>
+:root{color-scheme:light;--paper:#f1f7fe;--card:#fff;--ink:#17364f;--muted:#476780;--line:#d8e7f4;--teal:#126bb0;--soft:#e3f1fe;--rail:#e9f4ff;--rail-fg:#234967;--danger:#9f3f48;font:15px/1.55 'Segoe UI','Microsoft YaHei UI',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #438ad5;outline-offset:2px}button:disabled{opacity:.54;cursor:not-allowed}button,.button{border:1px solid transparent;border-radius:10px;min-height:40px;padding:8px 14px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}.primary{background:var(--teal);color:white}.primary:hover:not(:disabled){background:#09578f}.soft{color:var(--teal);background:var(--soft)}.soft:hover:not(:disabled){background:#cfe7fb}.plain{background:transparent;color:var(--muted);border-color:var(--line)}.danger{background:#fbedea;color:var(--danger)}.shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}.rail{background:linear-gradient(168deg,#edf7ff 0%,var(--rail) 80%);color:var(--rail-fg);padding:28px 20px 24px;display:flex;flex-direction:column;gap:26px;min-width:0}.brand{display:flex;align-items:center;gap:12px;color:#163c5b}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#c7e7ff;color:#084777;font-weight:850;letter-spacing:-1px;font-size:15px;flex:none}.brand strong{font-size:17px;display:block;letter-spacing:.35px}.brand span:last-child{display:block;font-size:12px;color:#486a87}.rail h2{font-size:13px;letter-spacing:.04em;margin:0 0 10px;color:#486a87}.group-list{display:grid;gap:6px}.group{color:#244966;background:transparent;text-align:left;border:1px solid transparent;display:grid;gap:4px;min-height:55px;padding:9px 11px;min-width:0}.group[aria-current=true]{background:#d4eaff;border-color:#a9cdea}.group:hover{background:#e1effc}.group b,.group small{overflow-wrap:anywhere;min-width:0}.group small{color:#4b6e8b;font:600 12px/1.3 Consolas,monospace}.rail-actions{display:grid;gap:8px;margin-top:auto}.rail-actions .soft{background:#cee7ff;color:#133f64}.rail-actions .plain{color:#285677;border-color:#a7c6e0}.rail-actions .plain:hover{background:#dceeff}.rail-empty{font-size:13px;color:#486a87;margin:0}
+main{min-width:0;width:100%;max-width:1370px;margin:0 auto;padding:32px clamp(20px,3.4vw,52px) 40px}.top{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:22px}.top>div:first-child{min-width:0}.top-actions{display:flex;flex-wrap:wrap;gap:8px}.top h1{font-size:clamp(24px,3.1vw,38px);line-height:1.2;margin:0 0 7px;letter-spacing:-.035em;overflow-wrap:anywhere}.sub{color:var(--muted);margin:0;overflow-wrap:anywhere}.sub code{font-size:13px}.pill{display:inline-flex;align-items:center;max-width:100%;gap:7px;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700;background:#eaf2fb;color:#466787;white-space:normal}.pill.online{background:#d9efff;color:#126495}.dot{height:7px;width:7px;background:currentColor;border-radius:50%;flex:none}.surface{background:var(--card);border-radius:17px;border:1px solid var(--line);box-shadow:0 4px 16px #1639580e;min-width:0}.overview{padding:clamp(16px,2.6vw,25px);display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,1fr);gap:24px;margin-bottom:18px;align-items:center}.metric{min-width:0}.metric .caption{font-weight:700;font-size:13px;color:var(--muted);margin-bottom:5px}.ip-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}.ip{font:650 clamp(21px,3vw,33px)/1.3 Consolas,'Segoe UI',monospace;overflow-wrap:anywhere;color:var(--ink);letter-spacing:-.04em}.inspect{display:grid;gap:12px;min-width:0}.connect-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}.connect-row>div{min-width:0}.label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}.segments{display:flex;gap:3px;padding:3px;background:#edf5fd;border:1px solid var(--line);border-radius:11px}.segments button{min-height:32px;padding:5px 12px;background:transparent;color:var(--muted);border-radius:7px;white-space:nowrap}.segments button[aria-pressed=true]{color:#0c5e99;background:#fff;box-shadow:0 1px 3px #13345421}.number{width:75px}.helper{font-size:13px;color:var(--muted);margin:0;overflow-wrap:anywhere}.helper strong{color:var(--ink)}.panels{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:18px;align-items:start}.panel{padding:clamp(15px,2.35vw,22px);min-height:250px}.panel header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:17px}.panel h2{margin:0;font-size:20px;line-height:1.3;letter-spacing:-.02em}.panel header p{margin:4px 0 0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}.panel header button{min-height:35px;font-size:13px}.port-form{display:grid;grid-template-columns:minmax(105px,1fr) minmax(100px,max-content) auto;gap:8px;margin-bottom:10px;align-items:center}.field{display:block;width:100%;min-width:0;background:#fbfdff;border:1px solid #c3d9eb;color:var(--ink);border-radius:9px;padding:8px 10px;min-height:40px}.field::placeholder{color:#577693}.port-tip{margin:0 0 13px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.items{list-style:none;padding:0;margin:0;display:grid;gap:7px}.items li{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;background:#f1f7fd;border:1px solid #dcebf8;padding:9px 10px;border-radius:10px;flex-wrap:wrap}.items .identifier{display:flex;flex-wrap:wrap;gap:6px 9px;align-items:center;min-width:0}.identifier span{overflow-wrap:anywhere}.port-number{font:bold 15px Consolas,monospace}.protocol{font-size:11px;font-weight:750;color:var(--teal);background:var(--soft);padding:3px 6px;border-radius:5px}.status-text{font-size:12px;color:var(--muted)}.items button{min-height:30px;padding:5px 8px;font-size:12px}.empty{padding:15px 12px;border:1px dashed var(--line);color:var(--muted);background:#f7fbff;border-radius:10px;font-size:13px;overflow-wrap:anywhere}.welcome{padding:clamp(22px,5vw,62px)}.welcome h1{margin:0 0 8px;font-size:clamp(24px,4vw,37px);letter-spacing:-.04em}.welcome p{margin:0 0 18px;color:var(--muted)}.foot-status{padding:12px 15px;border-radius:10px;margin:0 0 17px;background:#e2f2ff;color:#165a8c;border:1px solid #c2e0f7;overflow-wrap:anywhere}.foot-status.error{background:#fbece9;color:#8e352d;border-color:#f2d1ca}.transfer{margin-bottom:16px;padding:15px 18px;display:grid;gap:8px}.transfer-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.transfer-row span{overflow-wrap:anywhere}.transfer progress{accent-color:var(--teal);width:100%;height:12px}.hide,[hidden]{display:none!important}
+dialog{max-height:calc(100vh - 36px);max-width:calc(100vw - 32px);width:450px;overflow:auto;border:1px solid var(--line);border-radius:16px;padding:23px;background:#fff;color:var(--ink);box-shadow:0 14px 50px #0e315538}dialog::backdrop{background:#162f49a0}dialog h2{margin:0 0 7px;font-size:22px;overflow-wrap:anywhere}dialog p{margin:0 0 12px;color:var(--muted);overflow-wrap:anywhere}dialog textarea{resize:vertical;min-height:82px;overflow-wrap:anywhere;margin-bottom:11px}dialog input{margin-bottom:12px}dialog footer{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px}dialog .clip{margin:0 0 12px}code{font-family:Consolas,monospace}
+@media(max-width:1120px){.shell{grid-template-columns:205px minmax(0,1fr)}.rail{padding-inline:15px}.port-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.port-form input{grid-column:1/-1}.overview{grid-template-columns:minmax(130px,.82fr) minmax(0,1.18fr)}}
+@media(max-width:850px){.panels{grid-template-columns:1fr}.panel{min-height:0}.port-form{grid-template-columns:minmax(105px,1fr) minmax(100px,max-content) auto}.port-form input{grid-column:auto}}
+@media(max-width:710px){.shell{grid-template-columns:1fr}.rail{padding:17px 18px;gap:14px}.rail h2{margin-bottom:5px}.group-list{display:flex;overflow-x:auto;padding-bottom:4px}.group{min-width:140px;max-width:210px;flex:none;min-height:48px}.rail-actions{display:flex;flex-wrap:wrap;gap:7px}.rail-actions button{min-height:34px;padding:6px 9px;font-size:12px}main{padding:19px 16px 24px}.top{gap:10px;margin-bottom:15px}.surface{border-radius:13px}.overview{gap:14px;margin-bottom:13px}.panels{gap:13px}}
+@media(max-width:500px){.overview{grid-template-columns:1fr}.overview .inspect{padding-top:12px;border-top:1px solid var(--line)}.port-form{grid-template-columns:minmax(70px,1fr) auto}.port-form input{grid-column:1/-1}.top-actions button{min-height:35px;padding:7px 10px;font-size:12px}.metric .caption{margin-bottom:1px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s,border-color .15s}}
+.rail{position:sticky;top:0;height:100vh;gap:21px;align-self:start}.navigation{display:grid;gap:7px}.navigation button{text-align:left}.navigation button[aria-current=true]{background:#cee7ff;color:#133f64;border-color:#cee7ff}.rail .group-picker{width:100%;min-width:0;color:#204866;background:#f7fbff;border:1px solid #b7d4eb;border-radius:10px;padding:9px;font:inherit}.rail-actions{margin-top:0}.nodes-page .panel{min-height:unset}.node-list{margin-top:2px}.node-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:13px;align-items:center;background:#f4f9ff;border:1px solid #dceafa;padding:13px 15px;border-radius:12px}.node-card+.node-card{margin-top:9px}.node-info{min-width:0;display:grid;gap:4px}.node-info strong,.node-info code,.node-info span{overflow-wrap:anywhere}.node-info code{font-size:13px;color:var(--muted)}.node-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}.node-actions button{min-height:32px;font-size:12px;padding:6px 9px}.node-test{font-size:12px;color:var(--muted)}.peer-measurement{width:100%;font-size:12px;color:var(--teal);overflow-wrap:anywhere}.node-fields label{display:block;font-weight:650;margin-bottom:4px}.node-fields input{margin-bottom:12px}.node-fields{margin:0 0 5px}
+@media(max-height:590px) and (min-width:711px){.rail{gap:13px;padding-top:16px;padding-bottom:14px}.rail h2{margin-bottom:5px}.rail-actions button,.navigation button{min-height:34px;padding-block:6px}}
+@media(max-height:430px) and (min-width:711px){.rail{gap:10px;padding-top:12px;padding-bottom:10px}.navigation,.rail-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.rail-actions button,.navigation button{font-size:12px;padding-inline:4px;text-align:center}}
+.navigation button:not([aria-current=true]){color:#2c597d;border-color:#a7c6e0}.navigation button:not([aria-current=true]):hover{background:#dceeff}
+@media(max-width:710px){.rail{position:static;height:auto;gap:12px;display:grid;grid-template-columns:1fr}.navigation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.navigation button{text-align:center;min-height:34px}.rail-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.rail section{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px}.rail h2{margin:0}.rail .group-picker{min-width:0;padding:6px 8px}.node-card{grid-template-columns:1fr}.node-actions{justify-content:flex-start}}
+:root{--chrome-height:30px}
+.windowbar{height:var(--chrome-height);position:sticky;top:0;z-index:2;display:flex;align-items:stretch;justify-content:space-between;background:linear-gradient(100deg,#dbedff 0%,#eef7ff 66%,#f6fbff 100%);color:#225681;app-region:drag;-webkit-app-region:drag;user-select:none}
+.window-caption{display:flex;align-items:center;padding-inline:23px;font-size:12px;font-weight:700;letter-spacing:.055em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.window-controls{display:flex;flex:none;app-region:no-drag;-webkit-app-region:no-drag}
+.window-controls button{background:transparent;color:#315d80;border:0;border-radius:0;min-width:43px;min-height:0;height:100%;display:grid;place-items:center;padding:0;position:relative;app-region:no-drag;-webkit-app-region:no-drag}
+.window-controls button:hover{background:#ddedfc}.window-controls button[data-action=windowClose]:hover{background:#e8474d;color:white}
+.window-controls button:focus-visible{outline-offset:-3px}.win-glyph{position:relative;width:12px;height:12px;display:block}
+.win-min::before{content:"";position:absolute;width:10px;border-top:1.5px solid currentColor;left:1px;top:6px}
+.win-max::before{content:"";position:absolute;inset:1px;border:1.4px solid currentColor;border-radius:1.2px}.window-controls .is-maximized .win-max::before{inset:1px 0 3px 3px;border-radius:1px}.window-controls .is-maximized .win-max::after{content:"";position:absolute;inset:4px 3px 0 0;border:1.4px solid currentColor;border-radius:1px;background:#eef7ff}.window-controls button:hover .win-max::after{background:#ddedfc}
+.win-close::before,.win-close::after{content:"";position:absolute;width:13px;border-top:1.5px solid currentColor;left:-.5px;top:5px;transform:rotate(45deg)}.win-close::after{transform:rotate(-45deg)}
+body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.windowbar{flex:0 0 var(--chrome-height)}
+.shell{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr);overflow:hidden;padding-inline-end:9px}
+.rail{top:0;height:100%;border-right:1px solid #d3e5f5}
+.workspace-scroll{overflow:auto;min-height:0;overscroll-behavior-y:contain}
+.workspace-scroll::-webkit-scrollbar,.shell::-webkit-scrollbar{width:7px;height:7px}
+.workspace-scroll::-webkit-scrollbar-track,.shell::-webkit-scrollbar-track{background:transparent;margin-block:9px}
+.workspace-scroll::-webkit-scrollbar-thumb,.shell::-webkit-scrollbar-thumb{background:#98bddb;border:1px solid transparent;background-clip:padding-box;border-radius:999px}
+.workspace-scroll::-webkit-scrollbar-thumb:hover,.shell::-webkit-scrollbar-thumb:hover{background-color:#6d9fc6}
+.workspace-scroll::-webkit-scrollbar-thumb:active,.shell::-webkit-scrollbar-thumb:active{background-color:#5086b0}
+.workspace-scroll::-webkit-scrollbar-button,.shell::-webkit-scrollbar-button{display:none}
+.workspace-scroll::-webkit-scrollbar-corner,.shell::-webkit-scrollbar-corner{background:transparent}
+@media(max-width:710px){.shell{grid-template-rows:auto auto;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;margin-inline-end:7px;padding-inline-end:0}.workspace-scroll{overflow:visible}.rail{height:auto;border-right:0}.window-caption{padding-inline:18px}}
+.connect-row{display:grid;justify-items:start;gap:12px;align-items:start}.group-note{white-space:pre-wrap;margin:6px 0 0;color:var(--muted);overflow-wrap:anywhere}.diagnostic-report{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 Consolas,'Microsoft YaHei UI',monospace;background:#f3f9ff;border:1px solid var(--line);border-radius:10px;padding:15px;margin:0}.diagnostic-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.navigation{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}@media(min-width:711px) and (min-height:431px){.navigation{grid-template-columns:1fr}}
+.diagnostic-progress{display:grid;gap:6px;margin:14px 0}.diagnostic-progress progress{width:100%;height:9px;accent-color:var(--teal)}.check-list{display:grid;gap:6px;margin:14px 0;padding:0;list-style:none}.check-list li{display:flex;align-items:center;gap:9px;min-width:0;background:#f2f8fd;border-radius:9px;padding:8px 11px;overflow-wrap:anywhere}.check-dot{width:9px;height:9px;border-radius:50%;background:#a5b4c1;flex:none}.check-dot.ok{background:#29965c}.check-dot.fail{background:#d54d50}.check-state{margin-inline-start:auto;color:var(--muted);font-size:12px;flex:none}.diagnostic-log-title{margin:20px 0 8px;font-size:16px}
+.link-context{display:flex;flex-wrap:wrap;gap:5px 12px;color:var(--muted);font-size:12px;margin:0 0 12px;overflow-wrap:anywhere}.link-hint{padding:9px 11px;background:#edf6ff;border-radius:9px;margin:0 0 11px}.link-hint.warn{background:#fff4e6;color:#76501d}.peer-actions{display:flex;gap:6px;flex-wrap:wrap}.peer-state{margin-left:auto}.pill.good{background:#dff4ed;color:#176747}.pill.pending{background:#fff1d9;color:#78501b}.panel-actions{display:flex;flex-wrap:wrap;gap:6px}.peer-info{flex:1;min-width:min(100%,144px)}.peer-detail{width:100%;overflow-wrap:anywhere}
+.connection-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:8px}.connection-meta button{min-height:30px;padding:5px 9px;font-size:12px}.ingress-detail{margin-top:6px}
+</style></head><body>
+<header class="windowbar"><div class="window-caption">GameLink</div><div class="window-controls" aria-label="窗口操作"><button data-action="windowMinimize" title="最小化" aria-label="最小化"><span class="win-glyph win-min" aria-hidden="true"></span></button><button id="maximizeWindow" data-action="windowMaximize" title="最大化" aria-label="最大化"><span class="win-glyph win-max" aria-hidden="true"></span></button><button data-action="windowClose" title="收起到系统托盘" aria-label="收起到系统托盘"><span class="win-glyph win-close" aria-hidden="true"></span></button></div></header>
+<div class="shell"><aside class="rail"><div class="brand"><span class="brand-mark" aria-hidden="true">GL</span><strong>联机工具</strong></div>
+<nav class="navigation" aria-label="页面"><button id="roomsNav" class="plain" data-action="showRooms">联机组</button><button id="nodesNav" class="plain" data-action="showNodes">公共节点</button><button id="diagnosticsNav" class="plain" data-action="showDiagnostics">诊断</button></nav>
+<section aria-label="联机组"><h2><label for="groups">当前组</label></h2><select class="group-picker" id="groups"></select></section>
+<div class="rail-actions"><button class="soft" data-action="new">新建联机组</button><button class="plain" data-action="paste">粘贴邀请码</button><button class="plain" id="recoveryNav" data-action="showRecovery">恢复组</button></div></aside>
+<main class="workspace-scroll" aria-label="工作区" tabindex="0"><div id="notice" class="foot-status" role="status" hidden></div>
+<section id="diagnosticsPage" hidden><header class="top"><div><h1>诊断</h1><p class="sub">检查本机环境、虚拟网卡及公共节点，并导出结果。</p></div></header><div class="surface panel"><div class="diagnostic-actions"><button class="primary" data-action="diagnosticBasic">基础检查</button><button class="soft" data-action="diagnosticFull">完整检查</button><button class="soft" data-action="diagnosticRepair">修复环境</button><button id="diagCopy" class="plain" data-action="diagnosticCopy">复制报告</button><button id="diagSave" class="plain" data-action="diagnosticSave">导出报告</button></div><p class="helper">修复会打开管理员命令提示符。完整检查创建临时网卡和防火墙规则，完成后清理。</p><div class="diagnostic-progress"><label class="label" id="diagProgressText" for="diagProgress">检查进度 · 0%</label><progress id="diagProgress" max="100" value="0"></progress></div><ul class="check-list" id="diagChecks"></ul><h2 class="diagnostic-log-title">详细日志</h2><pre id="diagnosticReport" class="diagnostic-report">运行检查后显示报告。</pre></div></section>
+<section id="recoveryPage" hidden><header class="top"><div><h1>恢复组</h1><p class="sub">从本机备份或 EasyTier 运行配置找回联机组。</p></div><button class="soft" data-action="showRecovery">重新扫描</button></header><div class="surface panel"><div id="recoveryList"></div></div></section>
+<div id="transfer" class="surface transfer" hidden><div class="transfer-row"><span id="transferText"></span><button class="plain" data-action="cancel">取消准备</button></div><progress id="meter" max="100" value="0"></progress></div>
+<div id="nodesPage" class="nodes-page" hidden><header class="top"><div><h1>公共节点</h1><p class="sub">用于设备发现和打洞。主机与客机需至少启用一个相同的节点。</p></div><div class="top-actions"><button class="plain" data-action="nodeTestAll">测试已启用节点</button><button class="primary" data-action="nodeAdd">添加节点</button></div></header><section class="surface panel"><header><div><h2>节点列表</h2><p>修改后，在联机组下次连接时生效。</p></div></header><div id="nodeList" class="node-list"></div></section></div>
+<section id="welcome" class="surface welcome" hidden><h1>连接一个联机组</h1><p>主机新建联机组，客机用邀请码加入。</p><div class="top-actions"><button class="primary" data-action="new">新建联机组</button><button class="soft" data-action="paste">粘贴邀请码</button></div></section>
+<div id="workspace" hidden><header class="top"><div><h1 id="roomName"></h1><p class="sub"><code id="subnet"></code> · 仅直连</p><p id="groupNote" class="group-note" hidden></p></div><div class="top-actions"><button class="soft" data-action="invite">复制邀请码</button><button class="plain" data-action="rename">改名</button><button class="plain" data-action="note">备注</button><button class="danger" data-action="delete">删除组</button></div></header>
+<section class="surface overview" aria-label="连接"><div class="metric"><div class="caption">本机联机地址</div><div class="ip-line"><strong id="ip" class="ip">—</strong><button id="copyAddress" class="soft" data-action="address">复制地址</button></div><div class="connection-meta"><span class="pill" id="connectionState"><span class="dot" aria-hidden="true"></span><span id="stateText">未连接</span></span><button id="verifyIngress" class="plain" data-action="checkIngress" hidden>验证公网入口</button></div><p class="helper ingress-detail" id="ingressDetail" hidden></p></div>
+<div class="inspect"><div class="connect-row"><div><span class="label">本机角色</span><div class="segments"><button id="hostRole" data-action="host" aria-pressed="false">主机</button><button id="guestRole" data-action="guest" aria-pressed="false">客机</button></div></div><div><label class="label" for="seat">本机编号</label><input class="field number" id="seat" type="number" min="1" max="254" step="1" value="1"></div><button id="connect" class="primary" data-action="connect">连接</button></div><p class="helper" id="roleHint"></p></div></section>
+<div class="panels"><section class="surface panel"><header><div><h2>对端设备</h2><p>自动发现组内设备并验证直连</p></div><div class="panel-actions"><button class="soft" data-action="refresh">刷新</button><button class="plain" id="manualPeer" data-action="directEndpoint">指定对端地址</button></div></header><div id="linkContext" class="link-context"></div><p id="linkHint" class="helper link-hint" hidden></p><div id="peerList"></div></section>
+<section class="surface panel" id="hostPortsPanel" hidden><header><div><h2>主机端口</h2><p>直连后自动同步</p></div></header><div id="hostPorts"></div></section>
+<section class="surface panel"><header><div><h2>游戏端口</h2><p id="portOverview">添加端口后可在本组内使用</p></div></header>
+<div class="port-form"><input class="field" id="portEntry" type="text" inputmode="numeric" aria-label="游戏端口" placeholder="端口，例如 6567"><select class="field" id="protocol" aria-label="端口协议"><option value="BOTH">TCP + UDP</option><option>TCP</option><option>UDP</option></select><button class="primary" id="savePort" data-action="ports">添加端口</button></div>
+<p class="port-tip">多个端口用逗号分隔。</p><div id="portList"></div></section></div></div>
+</main></div>
+<dialog id="dialog"><h2 id="dialogTitle"></h2><p id="dialogMessage"></p><input class="field" id="nameInput" maxlength="48" hidden><textarea class="field" id="inviteInput" spellcheck="false" aria-label="邀请码" hidden></textarea><button class="plain clip" id="clip" data-action="clipboard" hidden>从剪贴板粘贴</button><div id="nodeFields" class="node-fields" hidden><label for="nodeAddress">节点地址</label><input class="field" id="nodeAddress" maxlength="270" placeholder="tcp://example.com:11010" spellcheck="false"><label for="nodeLabel">名称（可选）</label><input class="field" id="nodeLabel" maxlength="48"></div><div id="ingressFields" class="node-fields" hidden><label for="ingressAddress">公网 IP 地址</label><input class="field" id="ingressAddress" maxlength="64" spellcheck="false" autocomplete="off"><label for="ingressPort">公网 TCP 端口</label><input class="field" id="ingressPort" type="number" min="1" max="65535" step="1"></div><footer><button class="plain" id="closeDialog" data-action="close">取消</button><button class="primary" id="submitDialog" data-action="submit">确定</button></footer></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const native = window.chrome && window.chrome.webview;
+let session = { groups: [], busy: false, room: null, nodes: [], page:'rooms', measurements:{} }, mode = null, removed = null;
+const send = (action, data = {}) => native?.postMessage({ action, ...data });
+function text(id, value) { $(id).textContent = value; }
+function element(tag, value, className) { const node = document.createElement(tag); if (value) node.textContent = value; if (className) node.className = className; return node; }
+function render(payload) {
+  const previous = session.room?.name;
+  session = payload;
+  const room = session.room;
+  $('groups').replaceChildren();
+  if (!session.groups.length) $('groups').append(element('option','尚无联机组'));
+  for (const group of session.groups) {
+    const item = element('option',group.note ? group.label + ' · ' + group.note : group.label); item.value=group.name; item.selected=group.name===room?.name;
+    $('groups').append(item);
+  }
+  const onNodes = session.page==='nodes';
+  const onRooms = session.page==='rooms', onDiagnostics=session.page==='diagnostics';
+  $('roomsNav').setAttribute('aria-current',String(onRooms)); $('nodesNav').setAttribute('aria-current',String(onNodes)); $('diagnosticsNav').setAttribute('aria-current',String(onDiagnostics));
+  $('nodesPage').hidden=!onNodes; $('groups').disabled=session.busy||!session.groups.length;
+  $('diagnosticsPage').hidden=!onDiagnostics; text('diagnosticReport',session.diagnosticReport||'运行检查后显示报告。');
+  $('recoveryPage').hidden=session.page!=='recovery'; renderRecovery();
+  $('welcome').hidden = Boolean(room)||!onRooms; $('workspace').hidden = !room||!onRooms;
+  renderNodes();
+  document.querySelectorAll('button[data-action]').forEach(el => { el.disabled = session.busy && el.dataset.action !== 'cancel' && !el.dataset.action.startsWith('window'); });
+  $('diagCopy').disabled=$('diagSave').disabled=session.busy||!session.diagnosticReport;
+  if (!room) return;
+  text('roomName', room.label); text('subnet', room.subnet + '.0/24');
+  $('groupNote').hidden=!room.note; text('groupNote',room.note||'');
+  text('ip', room.ip || '—');
+  $('copyAddress').disabled = session.busy || !room.ip;
+  $('seat').disabled = session.busy || Boolean(room.ip);
+  if (previous !== room.name || document.activeElement !== $('seat')) $('seat').value = room.seat || (room.host ? 1 : 2);
+  if (previous !== room.name) $('portEntry').value = '';
+  $('hostRole').setAttribute('aria-pressed', String(room.host)); $('guestRole').setAttribute('aria-pressed', String(!room.host));
+  text('connect', room.ip ? '断开' : '连接');
+  text('portOverview', room.host ? (room.ip ? '仅放行到当前组的虚拟网卡' : '可先保存，连接后自动放行') : '可保存端口，切换到主机后应用');
+  $('portEntry').disabled = session.busy; $('protocol').disabled = session.busy;
+  $('manualPeer').disabled = session.busy || !room.ip;
+  $('verifyIngress').hidden = !room.host;
+  $('verifyIngress').disabled = session.busy || !room.ip;
+  renderLink(room); renderPorts(room);
+}
+function renderRecovery() {
+  const list=$('recoveryList'); list.replaceChildren();
+  if (!session.recoverable?.length) { list.append(element('div','没有找到可恢复的组。','empty')); return; }
+  for (const entry of session.recoverable) {
+    const card=element('article','','node-card'), info=element('div','','node-info'), actions=element('div','','node-actions');
+    info.append(element('strong',entry.label),element('code',entry.subnet+'.0/24'),element('span',entry.Source+' · '+(entry.Running?'连接仍在运行':'未发现运行进程'),'node-test'));
+    for (const [action,label,style] of [['recoverRoom','恢复组','soft'],['releaseRoom','释放占用','danger']]) {
+      const button=element('button',label,style); button.dataset.action=action; button.dataset.value=entry.name; actions.append(button);
+    }
+    card.append(info,actions); list.append(card);
+  }
+}
+function renderDiagnostics(update) {
+  const progress=$('diagProgress');
+  if (update.percent<0) { progress.removeAttribute('value'); text('diagProgressText','正在修复环境…'); }
+  else { progress.value=update.percent; text('diagProgressText',`检查进度 · ${update.percent}%`); }
+  const list=$('diagChecks'); list.replaceChildren();
+  update.names.forEach((name,index)=>{
+    const state=update.states[index], item=element('li'), dot=element('span','',`check-dot ${state}`);
+    dot.setAttribute('aria-hidden','true');
+    item.append(dot,element('span',name),element('span',({ok:'通过',fail:'未通过',running:'检查中',waiting:'未检查'})[state],'check-state'));
+    list.append(item);
+  });
+}
+function renderLink(room) {
+  const links = room.link || {}, members = links.members || [], direct = members.filter(peer=>peer.direct&&!peer.conflict);
+  const oppositeRole = room.host ? 'guest' : 'host';
+  const connected = direct.some(peer=>peer.role===oppositeRole && peer.probe==='ok');
+  renderHostPorts(room, links.error ? [] : direct.filter(peer=>peer.role==='host'&&peer.probe==='ok'));
+  const ingress = room.ip && room.host ? links.ingress : null;
+  text('stateText', !room.ip ? '未连接' : links.error ? '恢复中' : connected ? '已连接' : ingress ? '已创建连接' : room.host ? '等待客机' : '等待主机');
+  $('connectionState').classList.toggle('online', Boolean(room.ip));
+  $('connectionState').classList.toggle('good', connected && !links.error);
+  text('roleHint', room.host
+    ? (room.ip && !connected ? '保持 GameLink 和游戏在线，客机稍后上线时会自动发现并尝试直连。' : '主机开游戏，并把本机地址和端口交给客机。')
+    : (room.ip && !connected ? '保持在线，直连和互测成功后即可加入主机的游戏。' : '客机在游戏中输入主机的虚拟 IP 和端口。'));
+  $('ingressDetail').hidden = !ingress;
+  text('ingressDetail', ingress ? '外网 TCP 已通过 · '+ingress.endpoint+' · '+ingress.checkedAt : '');
+  const context = $('linkContext'); context.replaceChildren();
+  if (links.code) context.append(element('span','组校验码 '+links.code));
+  if (room.ip) {
+    if (!links.error) context.append(element('span',links.discovery?.length ? '发现节点已连接' : '未看到发现节点'));
+    if (links.nat && links.nat!=='Unknown') context.append(element('span','本机 NAT '+natLabel(links.nat)));
+    if (links.listenPort) context.append(element('span','EasyTier 监听端口 '+links.listenPort));
+  }
+  const hint = links.error || (room.ip && members.some(peer=>peer.conflict) ? '发现重复的虚拟 IP。请让其中一台设备断开，换一个本机编号再连接。' :
+    room.ip && !direct.length && members.length ? '已发现对端，后台持续尝试打洞。若长时间无法直连，可让网络条件更好的一方开服，或尝试可达的 EasyTier 对端地址。' :
+    room.ip && links.probeError ? '自动互测初始化失败，稍后重试 · '+links.probeError : '');
+  $('linkHint').hidden=!hint; $('linkHint').classList.toggle('warn',Boolean(hint)); text('linkHint',hint);
+  const focused=document.activeElement;
+  const focusKey=$('peerList').contains(focused) && [focused.dataset?.action,focused.dataset?.value];
+  const list = element('ul', '', 'items');
+  for (const peer of members) {
+    const row = element('li'), id = element('div','','identifier peer-info');
+    id.append(element('span',peer.ip,'port-number'),element('span',peer.role==='host'?'主机':peer.role==='guest'?'客机':peer.name,'status-text'));
+    const state = peer.conflict ? '编号冲突' : peer.direct ? '已直连' : '已发现，未直连';
+    row.append(id,element('span',state,'peer-state pill '+(peer.direct&&!peer.conflict?'good':'pending')));
+    if (peer.direct&&!peer.conflict) {
+      const probe = {ok:'互测通过', waiting:'等待互测回应', noReply:'互测无回应，自动重试', unavailable:'互测暂不可用，自动恢复'}[peer.probe];
+      row.append(element('span',[peer.rtt,probe].filter(Boolean).join(' · '),'peer-detail status-text'));
+      const actions=element('div','','peer-actions');
+      for (const [action,label] of [['copyPeer','复制 IP'],['latency','测延迟'],['testGameTcp','测 TCP 端口']]) {
+        const test=element('button',label,'plain'); test.dataset.action=action; test.dataset.value=peer.ip; test.disabled=session.busy; actions.append(test);
+      }
+      row.append(actions);
+      if (session.measurements?.[peer.ip]) row.append(element('div',session.measurements[peer.ip],'peer-measurement'));
+    } else if (peer.nat && peer.nat!=='Unknown') row.append(element('span','对端 NAT '+natLabel(peer.nat),'peer-detail status-text'));
+    list.append(row);
+  }
+  $('peerList').replaceChildren(members.length ? list : element('div',!room.ip ? '连接后自动查找组内设备。' : links.error ? '暂时无法读取对端列表。' : '暂未发现其他设备。请核对双方的组校验码和本机编号。','empty'));
+  if(focusKey) Array.from(list.querySelectorAll('button')).find(btn=>btn.dataset.action===focusKey[0]&&btn.dataset.value===focusKey[1])?.focus({preventScroll:true});
+}
+function renderHostPorts(room, hosts) {
+  const panel=$('hostPortsPanel'), body=$('hostPorts');
+  panel.hidden=room.host || !room.ip;
+  if (panel.hidden) return;
+  const signature=JSON.stringify([room.name,session.busy,hosts.map(peer=>[peer.ip,peer.name,peer.ports])]);
+  if (body.dataset.signature===signature) return;
+  body.dataset.signature=signature;
+  body.replaceChildren();
+  if (!hosts.length) {
+    body.append(element('div','与主机互测通过后会同步端口。','empty'));
+    return;
+  }
+  for (const host of hosts) {
+    const list=element('ul','','items'), ports=new Map();
+    for (const entry of host.ports || []) {
+      if (!ports.has(entry.port)) ports.set(entry.port,new Set());
+      ports.get(entry.port).add(entry.protocol);
+    }
+    if (!ports.size) {
+      body.append(element('div',host.ip+' · '+(host.ports ? '暂无已放行的端口' : '等待主机同步端口，双方需使用新版 GameLink。'),'empty'));
+      continue;
+    }
+    for (const [port,protocols] of ports) {
+      const row=element('li'), info=element('div','','identifier'), actions=element('div','','peer-actions');
+      info.append(element('span',host.ip+':'+port,'port-number'),element('span',[...protocols].join(' + '),'protocol'));
+      for (const [action,label] of [['copyHostEndpoint','复制域名和端口'],['copyHostIpPort','复制 IP 和端口']]) {
+        const button=element('button',label,'plain'); button.dataset.action=action; button.dataset.value=host.ip;
+        button.dataset.port=port; button.disabled=session.busy; actions.append(button);
+      }
+      row.append(info,actions); list.append(row);
+    }
+    body.append(list);
+  }
+}
+function natLabel(nat) { return {Symmetric:'对称型',FullCone:'全锥型',Restricted:'受限锥型',PortRestricted:'端口受限锥型',OpenInternet:'公网'}[nat] || nat; }
+function renderNodes() {
+  const panel=$('nodeList');panel.replaceChildren();
+  if (!session.nodes.length) { panel.append(element('div','还没有公共节点。请添加一个 EasyTier 节点地址。','empty')); return; }
+  for (const node of session.nodes) {
+    const card=element('article','','node-card'), info=element('div','','node-info'), controls=element('div','','node-actions');
+    info.append(element('strong',node.label),element('code',node.address),element('span',(node.enabled?'已启用':'已停用') + ' · ' + (node.test||'尚未测试'),'node-test'));
+    for (const [action,label,style] of [['nodeTest','测试','soft'],['nodeCopy','复制地址','plain'],['nodeToggle',node.enabled?'停用':'启用','plain'],['nodeEdit','编辑','plain'],['nodeRemove','删除','danger']]) {
+      const button=element('button',label,style);button.dataset.action=action;button.dataset.value=node.address;controls.append(button);
+    }
+    card.append(info,controls);panel.append(card);
+  }
+}
+function renderPorts(room) {
+  const list = element('ul','','items');
+  for (const entry of room.ports) {
+    const row = element('li'); const id = element('div','','identifier');
+    const state = room.ip && entry.applied ? '已放行' : (room.host ? '已保存，待放行' : '已保存，待切换主机');
+    id.append(element('span',String(entry.port),'port-number'),element('span',entry.protocol,'protocol'),element('span',state,'status-text'));
+    const remove = element('button','移除','plain'); remove.dataset.action='remove'; remove.dataset.port=entry.port; remove.dataset.protocol=entry.protocol; remove.disabled=session.busy;
+    remove.setAttribute('aria-label',`移除 ${entry.protocol} ${entry.port}`); row.append(id,remove);list.append(row);
+  }
+  $('portList').replaceChildren(room.ports.length ? list : element('div','还没有添加游戏端口。','empty'));
+}
+function notify(value, error) { const box=$('notice'); box.hidden=!value; box.classList.toggle('error',Boolean(error)); box.textContent=value || ''; }
+function showDialog(kind, entry) {
+  mode=kind; removed=entry; const room=session.room;
+  const setup = {
+    new:['新建联机组','输入联机组名称。','创建'], rename:['改名', '更改本机显示的组名。创建者改名后，之后复制的邀请码会带上新名称。','保存'],
+    note:['本机备注','备注只保存在本机配置中。清空后保存可删除备注。','保存'],
+    paste:['粘贴邀请码','粘贴以 GL2- 开头的完整邀请码。','导入'],
+    delete:['删除联机组',`删除本机的「${room?.label}」并清理本组端口？`,'删除'],
+    remove:['移除端口',entry ? `从本组移除 ${entry.protocol} ${entry.port}？` : '','移除'],
+    nodeAdd:['添加公共节点','填入 EasyTier 公共节点的连接地址。','保存'], nodeEdit:['编辑公共节点','新的地址和启用状态会在下次连接时生效。','保存'],
+    nodeRemove:['删除公共节点',`从列表删除「${entry?.label}」？`,'删除'],
+    directEndpoint:['指定对端地址','输入对端可达的 EasyTier 地址，例如 tcp://192.168.1.5:42001。使用对端的 EasyTier 监听端口。','尝试直连'],
+    testGameTcp:['测试游戏 TCP 端口',`输入 ${entry} 上游戏实际监听的 TCP 端口。`,'测试'],
+    checkIngress:['验证公网 TCP 入口',`填写映射到本机 EasyTier TCP ${room?.link?.listenPort || ''} 的公网地址和端口。Check-Host 会从外网尝试连接此地址。`,'从外网验证'],
+    releaseRoom:['释放联机组占用',`停止「${entry?.label}」的连接，清除本机防火墙规则，并移除该组的恢复记录？`,'释放占用']
+  }[kind];
+  text('dialogTitle',setup[0]); text('dialogMessage',setup[1]); text('submitDialog',setup[2]);
+  $('submitDialog').className = ['delete','remove','nodeRemove','releaseRoom'].includes(kind) ? 'danger' : 'primary';
+  $('nameInput').hidden=!['new','rename','note','directEndpoint','testGameTcp'].includes(kind); $('inviteInput').hidden=kind!=='paste'; $('clip').hidden=kind!=='paste';
+  $('nameInput').type=kind==='testGameTcp'?'number':'text';
+  $('nameInput').min='1'; $('nameInput').max='65535'; $('nameInput').step='1';
+  $('nameInput').maxLength=kind==='directEndpoint'?270:kind==='note'?120:48;
+  $('nameInput').setAttribute('aria-label',setup[0]);
+  $('nameInput').value=kind==='rename'?room.label:kind==='note'?(room.note||''):''; $('inviteInput').value='';
+  $('nodeFields').hidden=!['nodeAdd','nodeEdit'].includes(kind);
+  $('ingressFields').hidden=kind!=='checkIngress';
+  if (kind==='checkIngress') {
+    const endpoint = room.link?.ingress?.endpoint || '';
+    const split = endpoint.lastIndexOf(':');
+    $('ingressAddress').value = split>=0 ? endpoint.slice(0,split) : '';
+    $('ingressPort').value = split>=0 ? endpoint.slice(split+1) : room.link?.listenPort || '';
+  }
+  $('nodeAddress').value=kind==='nodeEdit'?entry.address:''; $('nodeLabel').value=kind==='nodeEdit'?entry.label:'';
+  $('dialog').showModal();
+  if (!$('nameInput').hidden) $('nameInput').focus(); else if (!$('inviteInput').hidden) $('inviteInput').focus(); else if (!$('nodeFields').hidden) $('nodeAddress').focus(); else if (!$('ingressFields').hidden) $('ingressAddress').focus(); else $('closeDialog').focus();
+}
+function submitDialog() {
+  if (mode==='new'||mode==='rename') { if (!$('nameInput').value.trim()) return $('nameInput').focus(); send(mode,{value:$('nameInput').value}); }
+  if (mode==='note') send(mode,{value:$('nameInput').value});
+  if (mode==='directEndpoint') { if (!$('nameInput').value.trim()) return $('nameInput').focus(); send(mode,{value:$('nameInput').value}); }
+  if (mode==='testGameTcp') { if (!$('nameInput').value || !$('nameInput').reportValidity()) return $('nameInput').focus(); send(mode,{value:removed,port:Number($('nameInput').value)}); }
+  if (mode==='checkIngress') {
+    if (!$('ingressAddress').value.trim()) return $('ingressAddress').focus();
+    if (!$('ingressPort').value || !$('ingressPort').reportValidity()) return $('ingressPort').focus();
+    send(mode,{value:$('ingressAddress').value,port:Number($('ingressPort').value)});
+  }
+  if (mode==='paste') { if (!$('inviteInput').value.trim()) return $('inviteInput').focus(); send(mode,{value:$('inviteInput').value}); }
+  if (mode==='delete') send(mode);
+  if (mode==='remove'&&removed) send(mode,removed);
+  if (mode==='nodeAdd'||mode==='nodeEdit') { if (!$('nodeAddress').value.trim()) return $('nodeAddress').focus(); send('nodeSave',{previous:removed?.address||'',address:$('nodeAddress').value,label:$('nodeLabel').value}); }
+  if (mode==='nodeRemove'&&removed) send(mode,{value:removed.address});
+  if (mode==='releaseRoom'&&removed) send(mode,{value:removed.name});
+  $('dialog').close();
+}
+function addPorts() { if (!$('portEntry').value.trim()) return $('portEntry').focus(); send('ports',{value:$('portEntry').value,protocol:$('protocol').value}); }
+document.addEventListener('click', event => {
+  const action=event.target.closest('[data-action]'); if (!action || action.disabled) return;
+  const id=action.dataset.action;
+  if (['new','paste','rename','note','delete','nodeAdd','directEndpoint','checkIngress'].includes(id)) return showDialog(id);
+  if (id==='testGameTcp') return showDialog(id,action.dataset.value);
+  if (id==='copyHostEndpoint'||id==='copyHostIpPort') return send(id,{value:action.dataset.value,port:Number(action.dataset.port)});
+  if (['nodeEdit','nodeRemove'].includes(id)) { const entry=session.nodes.find(node=>node.address===action.dataset.value); if(entry) return showDialog(id,entry); }
+  if (id==='releaseRoom') { const entry=session.recoverable.find(room=>room.name===action.dataset.value); if(entry) return showDialog(id,entry); }
+  if (id==='remove') return showDialog(id,{port:Number(action.dataset.port),protocol:action.dataset.protocol});
+  if (id==='submit') return submitDialog(); if (id==='close') return $('dialog').close();
+  if (id==='ports') return addPorts();
+  if (['nodeTest','nodeCopy','nodeToggle','copyPeer','latency','recoverRoom'].includes(id)) return send(id,{value:action.dataset.value});
+  if (id==='connect') { if (!session.room?.ip && !$('seat').reportValidity()) return; return send(id,{seat:Number($('seat').value)}); }
+  send(id);
+});
+$('groups').addEventListener('change',()=>send('select',{value:$('groups').value}));
+$('portEntry').addEventListener('keydown', event=>{ if(event.key==='Enter') addPorts(); });
+$('nameInput').addEventListener('keydown', event=>{ if(event.key==='Enter') submitDialog(); });
+$('ingressFields').addEventListener('keydown', event=>{ if(event.key==='Enter') submitDialog(); });
+if(native) native.addEventListener('message', ({data})=>{
+  if(data.type==='state') render(data.value);
+  if(data.type==='link' && session.room?.name===data.name) { session.room.link=data.value; renderLink(session.room); }
+  if(data.type==='diagnostics') renderDiagnostics(data);
+  if(data.type==='window') { const button=$('maximizeWindow'); button.classList.toggle('is-maximized',data.maximized); button.title=data.maximized?'还原窗口':'最大化'; button.setAttribute('aria-label',button.title); }
+  if(data.type==='notice') notify(data.message,data.error);
+  if(data.type==='transfer') { $('transfer').hidden=!data.visible; if(data.visible) { text('transferText',data.text); $('meter').value=data.percent; } }
+  if(data.type==='clipboard' && $('dialog').open && mode==='paste') { $('inviteInput').value=data.value; $('inviteInput').focus(); }
+  if(data.type==='savedPorts') $('portEntry').value='';
+});
+window.workbenchPreview = render;
+send('ready');
+</script></body></html>
